@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rentguard.mapper.HouseInfoMapper">
+
+    <resultMap id="BaseResultMap" type="com.rentguard.entity.HouseInfo">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="address" property="address"/>
+        <result column="district" property="district"/>
+        <result column="rent" property="rent"/>
+        <result column="area" property="area"/>
+        <result column="house_type" property="houseType"/>
+        <result column="floor_info" property="floorInfo"/>
+        <result column="decoration" property="decoration"/>
+        <result column="orientation" property="orientation"/>
+        <result column="contact_phone" property="contactPhone"/>
+        <result column="description" property="description"/>
+        <result column="images" property="images"/>
+        <result column="status" property="status"/>
+        <result column="user_id" property="userId"/>
+        <result column="view_count" property="viewCount"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="deleted" property="deleted"/>
+    </resultMap>
+
+    <select id="selectPageWithCondition" resultMap="BaseResultMap">
+        SELECT * FROM house_info
+        WHERE deleted = 0
+        <if test="query.keyword != null and query.keyword != ''">
+            AND (title LIKE CONCAT('%', #{query.keyword}, '%')
+                 OR address LIKE CONCAT('%', #{query.keyword}, '%'))
+        </if>
+        <if test="query.district != null and query.district != ''">
+            AND district = #{query.district}
+        </if>
+        <if test="query.minRent != null">
+            AND rent >= #{query.minRent}
+        </if>
+        <if test="query.maxRent != null">
+            AND rent &lt;= #{query.maxRent}
+        </if>
+        <if test="query.houseType != null and query.houseType != ''">
+            AND house_type = #{query.houseType}
+        </if>
+        <if test="query.decoration != null and query.decoration != ''">
+            AND decoration = #{query.decoration}
+        </if>
+        <if test="query.status != null">
+            AND status = #{query.status}
+        </if>
+        ORDER BY
+        <choose>
+            <when test="query.sortField == 'rent'">rent</when>
+            <when test="query.sortField == 'area'">area</when>
+            <otherwise>create_time</otherwise>
+        </choose>
+        <choose>
+            <when test="query.sortOrder == 'asc'">ASC</when>
+            <otherwise>DESC</otherwise>
+        </choose>
+    </select>
+
+    <update id="incrementViewCount">
+        UPDATE house_info
+        SET view_count = view_count + 1
+        WHERE id = #{id}
+          AND deleted = 0
+    </update>
+
+</mapper>

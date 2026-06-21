@@ -1,0 +1,1 @@
+function o(e){if(!e)return"";try{return encodeURIComponent(String(e))}catch(n){return console.warn("[safeUrl] encodeURIComponent failed:",n.message,"input:",e),""}}function t(e){if(!e)return"";try{return encodeURI(e)}catch(n){return console.warn("[safeUrl] encodeURI failed:",n.message,"input:",e),e}}export{o as a,t as s};

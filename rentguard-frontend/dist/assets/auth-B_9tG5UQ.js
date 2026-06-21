@@ -1,0 +1,1 @@
+import{s as o}from"./request-7l_EqIOf.js";const e={login:t=>o.post("/auth/login",t),register:t=>o.post("/auth/register",t),logout:()=>o.post("/auth/logout"),getCurrentUser:()=>o.get("/auth/me"),changePassword:t=>o.put("/auth/password",t)};export{e as a};

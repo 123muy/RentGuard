@@ -1,0 +1,158 @@
+<template>
+  <el-container class="main-layout">
+    <!-- 侧边栏 -->
+    <el-aside :width="isCollapse ? '64px' : '220px'" class="sidebar">
+      <div class="logo" @click="$router.push('/home')">
+        <span v-if="!isCollapse" class="logo-text">🏠 RentGuard</span>
+        <span v-else class="logo-icon">🏠</span>
+      </div>
+
+      <el-menu
+        :default-active="activeMenu"
+        :collapse="isCollapse"
+        :collapse-transition="false"
+        background-color="#304156"
+        text-color="#bfcbd9"
+        active-text-color="#409EFF"
+        router
+      >
+        <el-menu-item index="/home">
+          <el-icon><HomeFilled /></el-icon>
+          <span>首页</span>
+        </el-menu-item>
+
+        <el-sub-menu index="house-group">
+          <template #title>
+            <el-icon><House /></el-icon>
+            <span>房源管理</span>
+          </template>
+          <el-menu-item index="/house">房源列表</el-menu-item>
+          <el-menu-item index="/house/add">新增房源</el-menu-item>
+        </el-sub-menu>
+
+        <el-menu-item index="/ocr">
+          <el-icon><Camera /></el-icon>
+          <span>OCR识别</span>
+        </el-menu-item>
+
+        <el-menu-item index="/note">
+          <el-icon><Notebook /></el-icon>
+          <span>看房笔记</span>
+        </el-menu-item>
+
+        <el-menu-item index="/file">
+          <el-icon><FolderOpened /></el-icon>
+          <span>文件中心</span>
+        </el-menu-item>
+
+        <el-menu-item index="/statistics">
+          <el-icon><DataAnalysis /></el-icon>
+          <span>数据统计</span>
+        </el-menu-item>
+
+        <el-menu-item index="/log">
+          <el-icon><Clock /></el-icon>
+          <span>操作日志</span>
+        </el-menu-item>
+      </el-menu>
+    </el-aside>
+
+    <!-- 右侧内容区 -->
+    <el-container>
+      <!-- 顶栏 -->
+      <el-header class="header">
+        <div class="header-left">
+          <el-icon class="collapse-btn" @click="isCollapse = !isCollapse" :size="22">
+            <Fold v-if="!isCollapse" /><Expand v-else />
+          </el-icon>
+          <el-breadcrumb separator="/">
+            <el-breadcrumb-item :to="{ path: '/home' }">首页</el-breadcrumb-item>
+            <el-breadcrumb-item v-if="route.meta.title">{{ route.meta.title }}</el-breadcrumb-item>
+          </el-breadcrumb>
+        </div>
+
+        <div class="header-right">
+          <!-- WebSocket状态 -->
+          <el-tooltip :content="wsConnected ? '实时通知已连接' : '实时通知未连接'" placement="bottom">
+            <span class="ws-dot" :class="{ online: wsConnected }"></span>
+          </el-tooltip>
+
+          <!-- 用户下拉 -->
+          <el-dropdown trigger="click" @command="handleUserCommand">
+            <span class="user-info">
+              <el-avatar :size="32" :src="userStore.avatar" />
+              <span class="username">{{ userStore.nickname || userStore.username }}</span>
+              <el-icon><ArrowDown /></el-icon>
+            </span>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item command="profile">个人中心</el-dropdown-item>
+                <el-dropdown-item command="logout" divided>退出登录</el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </div>
+      </el-header>
+
+      <!-- 主内容 -->
+      <el-main>
+        <router-view />
+      </el-main>
+    </el-container>
+  </el-container>
+</template>
+
+<script setup>
+import { ref, computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useUserStore } from '@/stores/user'
+import { ElMessageBox } from 'element-plus'
+import { useWebSocket } from '@/composables/useWebSocket'
+import {
+  HomeFilled, House, Camera, Notebook, FolderOpened,
+  DataAnalysis, Clock, Fold, Expand, ArrowDown
+} from '@element-plus/icons-vue'
+
+const route = useRoute()
+const router = useRouter()
+const userStore = useUserStore()
+const isCollapse = ref(false)
+const { connected: wsConnected } = useWebSocket()
+
+const activeMenu = computed(() => {
+  const path = route.path
+  if (path.startsWith('/house')) return '/house'
+  return path
+})
+
+function handleUserCommand(cmd) {
+  if (cmd === 'profile') {
+    router.push('/profile')
+  } else if (cmd === 'logout') {
+    ElMessageBox.confirm('确定要退出登录吗？', '提示', {
+      confirmButtonText: '确定', cancelButtonText: '取消', type: 'warning'
+    }).then(() => {
+      userStore.logout()
+      router.push('/login')
+    }).catch(() => {})
+  }
+}
+</script>
+
+<style scoped>
+.main-layout { height: 100vh; }
+.sidebar { background: #304156; overflow-x: hidden; transition: width 0.3s; }
+.logo { height: 56px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; font-size: 18px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.logo-text { white-space: nowrap; }
+.logo-icon { font-size: 24px; }
+.el-menu { border-right: none; }
+.header { background: #fff; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e4e7ed; padding: 0 20px; height: 56px; }
+.header-left { display: flex; align-items: center; gap: 16px; }
+.collapse-btn { cursor: pointer; color: #606266; }
+.header-right { display: flex; align-items: center; gap: 16px; }
+.ws-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #c0c4cc; }
+.ws-dot.online { background: #67C23A; }
+.user-info { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.username { font-size: 14px; color: #303133; }
+.el-main { background: #f0f2f5; padding: 20px; overflow-y: auto; }
+</style>

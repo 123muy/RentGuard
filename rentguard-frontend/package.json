@@ -1,0 +1,32 @@
+{
+  "name": "rentguard-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RentGuard 租房信息与避坑管理平台 - 前端",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.4.21",
+    "vue-router": "^4.3.0",
+    "pinia": "^2.1.7",
+    "axios": "^1.6.7",
+    "element-plus": "^2.5.6",
+    "@element-plus/icons-vue": "^2.3.1",
+    "echarts": "^5.5.0",
+    "vue-echarts": "^6.6.9",
+    "ckeditor5": "^41.1.0",
+    "@ckeditor/ckeditor5-vue": "^5.1.0",
+    "@ckeditor/ckeditor5-build-classic": "^41.1.0",
+    "tesseract.js": "^5.0.4",
+    "dayjs": "^1.11.10"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
+    "vite": "^5.1.4",
+    "sass": "^1.71.1"
+  }
+}

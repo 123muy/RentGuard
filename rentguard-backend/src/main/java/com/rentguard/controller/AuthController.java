@@ -47,12 +47,15 @@ public class AuthController {
      */
     @PostMapping("/login")
     public Result<LoginVo> login(@Valid @RequestBody LoginDto loginDto) {
+        // 打印调试日志：接收的账号、密码长度、密码前3位（脱敏，不打印完整密码）
         log.info("[DIAG] Controller received loginDto: username={}, password length={}, password first3={}",
                 loginDto.getUsername(),
                 loginDto.getPassword() != null ? loginDto.getPassword().length() : 0,
                 loginDto.getPassword() != null && loginDto.getPassword().length() >= 3
                         ? loginDto.getPassword().substring(0, 3) : "N/A");
+        // 调用业务层，传入账号密码，完成校验、生成token、封装用户信息
         LoginVo loginVo = sysUserService.login(loginDto);
+        // 统一返回标准后端结果：code=200，提示文案，携带用户+token数据
         return Result.success("登录成功", loginVo);
     }
 
@@ -90,13 +93,18 @@ public class AuthController {
     }
 
     /**
-     * 从 SecurityContext 获取当前登录用户ID
+     * 工具私有方法：从SpringSecurity全局上下文获取当前登录用户ID
+     * 原理：JwtAuthenticationFilter校验Token通过后，会把userId存入SecurityContextHolder
+     * @return 当前登录用户userId
+     * @throws BusinessException 未登录/Token过期抛出401异常，全局异常处理器捕获
      */
     private Long getCurrentUserId() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        // 认证对象为空，说明无有效登录凭证
         if (authentication == null || authentication.getPrincipal() == null) {
             throw new BusinessException(401, "未登录或Token已过期");
         }
+        // 过滤器存入的Principal是Long类型userId，直接强转返回
         return (Long) authentication.getPrincipal();
     }
 }

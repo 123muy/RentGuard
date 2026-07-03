@@ -1,10 +1,10 @@
 <template>
   <el-container class="main-layout">
-    <!-- 侧边栏 -->
+    <!-- 侧边栏导航 -->
     <el-aside :width="isCollapse ? '64px' : '220px'" class="sidebar">
       <div class="logo" @click="$router.push('/home')">
-        <span v-if="!isCollapse" class="logo-text">🏠 RentGuard</span>
-        <span v-else class="logo-icon">🏠</span>
+        <span class="logo-icon">🏠</span>
+        <span v-show="!isCollapse" class="logo-text">RentGuard</span>
       </div>
 
       <el-menu
@@ -59,7 +59,7 @@
 
     <!-- 右侧内容区 -->
     <el-container>
-      <!-- 顶栏 -->
+      <!-- 顶部导航栏 -->
       <el-header class="header">
         <div class="header-left">
           <el-icon class="collapse-btn" @click="isCollapse = !isCollapse" :size="22">
@@ -72,12 +72,12 @@
         </div>
 
         <div class="header-right">
-          <!-- WebSocket状态 -->
+          <!-- WebSocket 连接状态指示 -->
           <el-tooltip :content="wsConnected ? '实时通知已连接' : '实时通知未连接'" placement="bottom">
             <span class="ws-dot" :class="{ online: wsConnected }"></span>
           </el-tooltip>
 
-          <!-- 用户下拉 -->
+          <!-- 用户信息下拉菜单 -->
           <el-dropdown trigger="click" @command="handleUserCommand">
             <span class="user-info">
               <el-avatar :size="32" :src="userStore.avatar" />
@@ -94,7 +94,7 @@
         </div>
       </el-header>
 
-      <!-- 主内容 -->
+      <!-- 主内容区 -->
       <el-main>
         <router-view />
       </el-main>
@@ -125,6 +125,7 @@ const activeMenu = computed(() => {
   return path
 })
 
+// 处理用户下拉菜单命令
 function handleUserCommand(cmd) {
   if (cmd === 'profile') {
     router.push('/profile')
@@ -139,20 +140,98 @@ function handleUserCommand(cmd) {
 }
 </script>
 
-<style scoped>
-.main-layout { height: 100vh; }
-.sidebar { background: #304156; overflow-x: hidden; transition: width 0.3s; }
-.logo { height: 56px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; font-size: 18px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.1); }
-.logo-text { white-space: nowrap; }
-.logo-icon { font-size: 24px; }
-.el-menu { border-right: none; }
-.header { background: #fff; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e4e7ed; padding: 0 20px; height: 56px; }
-.header-left { display: flex; align-items: center; gap: 16px; }
-.collapse-btn { cursor: pointer; color: #606266; }
-.header-right { display: flex; align-items: center; gap: 16px; }
-.ws-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #c0c4cc; }
-.ws-dot.online { background: #67C23A; }
-.user-info { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-.username { font-size: 14px; color: #303133; }
-.el-main { background: #f0f2f5; padding: 20px; overflow-y: auto; }
+<style lang="stylus" scoped>
+// === 主布局样式（Stylus + REM单位）===
+
+.main-layout
+  height 100vh
+
+// === 侧边栏 ===
+.sidebar
+  background $bg-sidebar
+  overflow-x hidden
+  transition width 0.3s ease
+  box-shadow 0.125rem 0 0.5rem rgba(0, 0, 0, 0.08)  // 2px 0 8px
+
+.logo
+  height 3.75rem   // 60px
+  flex-center()
+  gap $spacing-sm  // 0.5rem
+  cursor pointer
+  color #fff
+  font-size 1.125rem  // 18px
+  font-weight 700
+  border-bottom 1px solid rgba(255, 255, 255, 0.1)
+  user-select none
+
+.logo-icon
+  font-size 1.375rem  // 22px
+  flex-shrink 0
+
+.logo-text
+  white-space nowrap
+
+.el-menu
+  border-right none
+
+// === 顶部导航栏 ===
+.header
+  background $bg-white
+  flex-row()
+  justify-content space-between
+  border-bottom 1px solid $border-light
+  padding 0 1.25rem  // 0 20px
+  height 3.75rem      // 60px
+  box-shadow $shadow-light
+
+.header-left
+  flex-row()
+  gap $spacing-md  // 1rem
+
+.collapse-btn
+  cursor pointer
+  color $text-regular
+  transition $transition-base
+  &:hover
+    color $primary
+
+.header-right
+  flex-row()
+  gap $spacing-md  // 1rem
+
+// WebSocket 状态指示灯
+.ws-dot
+  width 0.5rem   // 8px
+  height 0.5rem
+  border-radius $radius-round
+  display inline-block
+  background $text-placeholder
+  transition $transition-base
+
+  &.online
+    background $success
+    box-shadow 0 0 0.375rem rgba($success, 0.6)  // 0 0 6px
+
+// 用户信息区域
+.user-info
+  flex-row()
+  gap $spacing-sm   // 0.5rem
+  cursor pointer
+  padding 0.25rem $spacing-sm
+  border-radius $radius-sm
+  transition $transition-base
+
+  &:hover
+    background $border-extra-light
+
+.username
+  font-size $font-size-base  // 0.875rem
+  color $text-primary
+
+// === 主内容区 ===
+.el-main
+  background $bg-base
+  padding 1.25rem  // 20px
+  overflow-y auto
+  min-height 0
 </style>

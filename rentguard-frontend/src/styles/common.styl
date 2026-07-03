@@ -1,0 +1,78 @@
+// ==========================================
+// RentGuard 全局公共样式（Stylus）
+// 全局表格、卡片、滚动条等增强样式
+// 使用 REM 单位确保课程要求满足
+// ==========================================
+
+@require './variables.styl'
+@require './mixins.styl'
+
+// ---- 全局重置 ----
+*
+  margin 0
+  padding 0
+  box-sizing border-box
+
+html, body, #app
+  height 100%
+  font-family "Helvetica Neue", Helvetica, "PingFang SC", "Microsoft YaHei", Arial, sans-serif
+  background $bg-base
+  color $text-primary
+  font-size $font-size-base  // 0.875rem（14px）
+  -webkit-font-smoothing antialiased
+  -moz-osx-font-smoothing grayscale
+
+// ---- Element Plus 表格全局增强 ----
+.el-table
+  // 表头背景美化
+  .el-table__header-wrapper th
+    background #f5f7fa !important
+    color $text-primary
+    font-weight 600
+
+  // 行 hover 淡蓝高亮效果
+  .el-table__body-wrapper tr:hover > td
+    background #ecf5ff !important
+    cursor pointer
+
+// ---- Element Plus 卡片全局圆角 ----
+.el-card
+  border-radius $radius-base !important
+
+// ---- Element Plus 对话框圆角 ----
+.el-dialog
+  border-radius $radius-base
+
+// ---- Element Plus 按钮圆角 ----
+.el-button
+  border-radius $radius-sm
+
+// ---- Element Plus 标签圆角 ----
+.el-tag
+  border-radius $radius-sm
+
+// ---- 页面留白（REM单位） ----
+.el-main
+  padding $spacing-lg !important  // 1.5rem（24px）
+  background $bg-base
+
+// ---- 链接通用样式 ----
+a
+  color $primary
+  text-decoration none
+  &:hover
+    color lighten($primary, 10%)
+
+// ---- 滚动条美化 ----
+::-webkit-scrollbar
+  width 6px
+  height 6px
+
+::-webkit-scrollbar-thumb
+  background #c0c4cc
+  border-radius 3px
+  &:hover
+    background #909399
+
+::-webkit-scrollbar-track
+  background transparent

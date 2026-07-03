@@ -1,3 +1,8 @@
+// === RentGuard 前端入口 ===
+// 技术栈：Vue3 + Element Plus + Pinia + Vue Router + Axios
+// 样式方案：Stylus 预编译 + 部分 REM 单位
+import '@/styles/common.styl'                     // Stylus 全局公共样式
+
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import ElementPlus from 'element-plus'

@@ -8,7 +8,6 @@
 </script>
 
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html, body, #app { height: 100%; font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Microsoft YaHei", Arial, sans-serif; }
-.el-container { min-height: 100vh; }
+/* 全局样式已迁移至 src/styles/common.styl */
+/* 通过 main.js 引入，确保 Stylus 变量和 mixin 全局可用 */
 </style>

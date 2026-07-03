@@ -1,0 +1,1 @@
+import{s as t}from"./request-Bf2u4xie.js";const e={home:()=>t.get("/home"),all:()=>t.get("/statistics"),dashboard:()=>t.get("/statistics/dashboard"),trend:()=>t.get("/statistics/trend"),districtRent:()=>t.get("/statistics/district-rent"),houseTypeRatio:()=>t.get("/statistics/house-type-ratio"),ocrUsage:()=>t.get("/statistics/ocr-usage")};export{e as s};

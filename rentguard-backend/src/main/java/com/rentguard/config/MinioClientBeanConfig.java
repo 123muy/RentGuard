@@ -7,8 +7,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * MinIO Client Bean 注册配置
- * 必须显式设置 region，否则签名URL的 X-Amz-Credential 参数格式错误
+ * MinIO 文件存储客户端Bean注册配置类
+ * MinIO是对象存储服务，用来存放项目图片、附件（房源图、笔记文件、上传素材）
+ * 关键强制要求：构建客户端必须指定region区域，否则生成带时效的签名预览URL会签名校验失败
  */
 @Configuration
 public class MinioClientBeanConfig {

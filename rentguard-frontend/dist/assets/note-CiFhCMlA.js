@@ -1,1 +1,0 @@
-import{s as t}from"./request-7l_EqIOf.js";const n={list:e=>t.get("/note",{params:e}),detail:e=>t.get(`/note/${e}`),add:e=>t.post("/note",e),update:e=>t.put("/note",e),delete:e=>t.delete(`/note/${e}`)};export{n};

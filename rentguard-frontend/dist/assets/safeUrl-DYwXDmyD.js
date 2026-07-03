@@ -1,0 +1,1 @@
+function t(e){if(!e)return"";try{return encodeURIComponent(String(e))}catch(n){return console.warn("[safeUrl] encodeURIComponent failed:",n.message,"input:",e),""}}function o(e){if(!e)return"";try{return/%[0-9A-Fa-f]{2}/.test(e)?e:encodeURI(e)}catch(n){return console.warn("[safeUrl] encodeURI failed:",n.message,"input:",e),e}}export{t as a,o as s};

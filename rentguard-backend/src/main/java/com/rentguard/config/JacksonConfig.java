@@ -17,7 +17,7 @@ public class JacksonConfig {
     public Jackson2ObjectMapperBuilderCustomizer jacksonLongToStringCustomizer() {
         return builder -> {
             builder.serializerByType(Long.class, ToStringSerializer.instance);
-            builder.serializerByType(long.class, ToStringSerializer.instance);
+//            builder.serializerByType(long.class, ToStringSerializer.instance);
         };
     }
 }

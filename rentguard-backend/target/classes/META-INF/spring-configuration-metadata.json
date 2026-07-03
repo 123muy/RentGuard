@@ -9,11 +9,6 @@
       "name": "minio",
       "type": "com.rentguard.config.MinioClientConfig",
       "sourceType": "com.rentguard.config.MinioClientConfig"
-    },
-    {
-      "name": "minio",
-      "type": "com.rentguard.config.MinioConfig",
-      "sourceType": "com.rentguard.config.MinioConfig"
     }
   ],
   "properties": [
@@ -54,22 +49,10 @@
       "sourceType": "com.rentguard.config.MinioClientConfig"
     },
     {
-      "name": "minio.access-key",
-      "type": "java.lang.String",
-      "description": "MinIO 访问密钥",
-      "sourceType": "com.rentguard.config.MinioConfig"
-    },
-    {
       "name": "minio.bucket",
       "type": "java.lang.String",
       "description": "MinIO 存储桶名称",
       "sourceType": "com.rentguard.config.MinioClientConfig"
-    },
-    {
-      "name": "minio.bucket",
-      "type": "java.lang.String",
-      "description": "MinIO 存储桶名称",
-      "sourceType": "com.rentguard.config.MinioConfig"
     },
     {
       "name": "minio.endpoint",
@@ -78,22 +61,10 @@
       "sourceType": "com.rentguard.config.MinioClientConfig"
     },
     {
-      "name": "minio.endpoint",
-      "type": "java.lang.String",
-      "description": "MinIO 服务端点地址",
-      "sourceType": "com.rentguard.config.MinioConfig"
-    },
-    {
       "name": "minio.presigned-expiry",
       "type": "java.lang.Integer",
       "description": "预签名URL有效期（秒），默认7天",
       "sourceType": "com.rentguard.config.MinioClientConfig"
-    },
-    {
-      "name": "minio.presigned-expiry",
-      "type": "java.lang.Integer",
-      "description": "预签名URL有效期（秒），默认7天",
-      "sourceType": "com.rentguard.config.MinioConfig"
     },
     {
       "name": "minio.region",
@@ -102,34 +73,16 @@
       "sourceType": "com.rentguard.config.MinioClientConfig"
     },
     {
-      "name": "minio.region",
-      "type": "java.lang.String",
-      "description": "区域标识（签名URL X-Amz-Credential 必需）",
-      "sourceType": "com.rentguard.config.MinioConfig"
-    },
-    {
       "name": "minio.secret-key",
       "type": "java.lang.String",
       "description": "MinIO 密钥",
       "sourceType": "com.rentguard.config.MinioClientConfig"
     },
     {
-      "name": "minio.secret-key",
-      "type": "java.lang.String",
-      "description": "MinIO 密钥",
-      "sourceType": "com.rentguard.config.MinioConfig"
-    },
-    {
       "name": "minio.secure",
       "type": "java.lang.Boolean",
       "description": "是否使用 HTTPS 连接",
       "sourceType": "com.rentguard.config.MinioClientConfig"
-    },
-    {
-      "name": "minio.secure",
-      "type": "java.lang.Boolean",
-      "description": "是否使用 HTTPS 连接",
-      "sourceType": "com.rentguard.config.MinioConfig"
     }
   ],
   "hints": [],

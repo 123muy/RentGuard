@@ -1,0 +1,1 @@
+import{s as o}from"./request-Bf2u4xie.js";const t={list:e=>o.get("/house",{params:e}),detail:e=>o.get(`/house/${e}`),add:e=>o.post("/house",e),update:e=>o.put("/house",e),delete:e=>o.delete(`/house/${e}`),export:e=>o.get("/house/export",{params:e,responseType:"blob"})};export{t as h};

@@ -22,12 +22,14 @@ const routes = [
       { path: "profile", name: "Profile", component: () => import("@/views/login/ProfileView.vue"), meta: { title: "个人中心" } }
     ]
   },
+  // 登录页面：免登录路由 meta.noAuth = true
   {
     path: "/login",
     name: "Login",
     component: () => import("@/views/login/LoginView.vue"),
     meta: { title: "登录", noAuth: true }
   },
+  // 注册页面：免登录路由
   {
     path: "/register",
     name: "Register",
@@ -36,15 +38,26 @@ const routes = [
   }
 ]
 
-const router = createRouter({ history: createWebHistory(), routes })
+// 创建路由实例
+const router = createRouter({
+  history: createWebHistory(), // 使用HTML5历史模式，地址不带#哈希符号
+  routes // 传入上面定义的路由规则
+})
 
+// 全局前置路由守卫：每次页面跳转前执行，鉴权核心逻辑
 router.beforeEach((to, from, next) => {
+  // 获取用户仓库，读取登录状态
   const userStore = useUserStore()
+  // 情况1：目标页面需要登录 && 当前未登录 → 强制跳登录页
   if (!to.meta.noAuth && !userStore.isLoggedIn) {
     next("/login")
-  } else if (to.meta.noAuth && userStore.isLoggedIn) {
+  }
+  // 情况2：目标页面是登录/注册页（免登录页）&& 用户已经登录 → 直接跳首页，防止重复登录
+  else if (to.meta.noAuth && userStore.isLoggedIn) {
     next("/home")
-  } else {
+  }
+  // 情况3：合法放行，正常跳转目标页面
+  else {
     next()
   }
 })

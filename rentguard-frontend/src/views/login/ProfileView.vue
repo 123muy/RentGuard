@@ -58,7 +58,7 @@ onMounted(async () => {
   try {
     const res = await authApi.getCurrentUser()
     Object.assign(user, res.data)
-  } catch (e) {}
+  } catch (e) { }
 })
 
 async function handleChangePwd() {
@@ -70,11 +70,17 @@ async function handleChangePwd() {
     ElMessage.success('密码修改成功，请重新登录')
     userStore.logout()
     router.push('/login')
-  } catch (e) {} finally { saving.value = false }
+  } catch (e) { } finally { saving.value = false }
 }
 </script>
 
 <style scoped>
-.profile-page { max-width: 600px; margin: 0 auto; }
-.info-card :deep(.el-form-item) { margin-bottom: 16px; }
+.profile-page {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.info-card :deep(.el-form-item) {
+  margin-bottom: 16px;
+}
 </style>

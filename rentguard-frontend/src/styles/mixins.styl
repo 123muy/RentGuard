@@ -1,0 +1,52 @@
+// ==========================================
+// RentGuard 全局 Stylus Mixins
+// 定义可复用的样式片段，部分使用 REM 单位
+// ==========================================
+
+// 卡片基础样式（使用 REM 圆角和阴影）
+card-style()
+  background $bg-white
+  border-radius $radius-base  // 0.5rem
+  box-shadow $shadow-light
+
+// 弹性居中（水平+垂直）
+flex-center()
+  display flex
+  align-items center
+  justify-content center
+
+// 弹性水平排列
+flex-row()
+  display flex
+  align-items center
+
+// 单行文本溢出省略号
+text-ellipsis()
+  overflow hidden
+  white-space nowrap
+  text-overflow ellipsis
+
+// 过渡动画
+transition-all()
+  transition $transition-base
+
+// hover 提升效果
+hover-lift()
+  transition $transition-base
+  &:hover
+    transform translateY(-0.125rem)  // -2px
+    box-shadow $shadow-base
+
+// 渐变背景（用于登录/注册页）
+gradient-bg()
+  background linear-gradient(135deg, $primary 0%, $bg-sidebar 100%)
+
+// 统一内边距包装
+section-padding()
+  padding $spacing-md    // 1rem
+  max-width 1400px
+  margin 0 auto
+
+// 表格卡片容器
+table-card()
+  margin-top $spacing-md  // 1rem

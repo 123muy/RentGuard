@@ -81,23 +81,26 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     @Override
     @Transactional(rollbackFor = Exception.class)
     public LoginVo login(LoginDto loginDto) {
-        // ========== DIAGNOSTIC LOGGING ==========
+        // ========== 调试诊断日志 ==========
         log.info("[DIAG] login() invoked: username={}", loginDto.getUsername());
         log.info("[DIAG] Frontend password: length={}, first3chars={}",
                 loginDto.getPassword() != null ? loginDto.getPassword().length() : 0,
                 loginDto.getPassword() != null && loginDto.getPassword().length() >= 3
                         ? loginDto.getPassword().substring(0, 3) : "N/A");
 
+        // 1. 根据用户名查询数据库用户
         SysUser sysUser = sysUserMapper.selectByUsername(loginDto.getUsername());
         if (sysUser == null) {
             log.error("[DIAG] User not found in DB: username={}", loginDto.getUsername());
             throw new BusinessException(400, "用户名或密码错误");
         }
 
+        // 打印数据库用户信息、加密后的密码哈希
         log.info("[DIAG] DB record found: id={}, username={}, status={}",
                 sysUser.getId(), sysUser.getUsername(), sysUser.getStatus());
         log.info("[DIAG] DB stored password hash: {}", sysUser.getPassword());
 
+        // 2. BCrypt 比对明文密码与库中加密哈希
         boolean match = passwordEncoder.matches(loginDto.getPassword(), sysUser.getPassword());
         log.info("[DIAG] passwordEncoder.matches() result: {} (true=pass, false=fail)", match);
 
@@ -106,26 +109,30 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
             throw new BusinessException(400, "用户名或密码错误");
         }
 
+        // 3. 校验账号状态：status=0 代表禁用
         if (sysUser.getStatus() == 0) {
             throw new BusinessException(403, "账号已被禁用，请联系管理员");
         }
 
+        // 4. JWT工具生成登录令牌，携带用户ID、用户名载荷
         String token = jwtUtil.generateToken(sysUser.getId(), sysUser.getUsername());
-        UserVo userVo = UserVo.fromEntity(sysUser);
+        UserVo userVo = UserVo.fromEntity(sysUser); // 数据库实体转前端展示VO（过滤加密密码等敏感字段）
 
         // 使用CacheService缓存登录信息，带随机TTL防缓存雪崩
         String loginKey = CacheConstants.USER_LOGIN_KEY + sysUser.getId();
         cacheService.setWithRandomTtl(loginKey, userVo, CacheConstants.LOGIN_CACHE_TTL);
 
-        // 缓存用户基本信息
+        // 5. Redis缓存1：登录态缓存，随机过期时间防止缓存雪崩
         String infoKey = CacheConstants.USER_INFO_KEY + sysUser.getId();
         cacheService.setWithRandomTtl(infoKey, userVo, CacheConstants.USER_INFO_TTL);
 
+        // 6. 更新用户最后登录时间，写入数据库
         sysUser.setLastLoginTime(LocalDateTime.now());
         sysUserMapper.updateById(sysUser);
 
         log.info("用户登录成功：username={}, userId={}", sysUser.getUsername(), sysUser.getId());
 
+        // 构建返回对象：携带token与用户信息，传给Controller返回前端
         return LoginVo.builder().token(token).user(userVo).build();
     }
 

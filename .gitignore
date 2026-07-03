@@ -1,0 +1,26 @@
+# Java 后端
+target/
+*.class
+*.jar
+*.war
+*.log
+.idea/
+*.iml
+*.bak
+.DS_Store
+
+# Vue 前端
+rentguard-frontend/node_modules/
+rentguard-frontend/dist/
+rentguard-frontend/.vite/
+rentguard-frontend/.env.local
+rentguard-frontend/npm-debug.log*
+
+# 文档临时文件
+~$*.docx
+*.tmp
+*.bak
+
+# Python 脚本缓存
+__pycache__/
+*.pyc
